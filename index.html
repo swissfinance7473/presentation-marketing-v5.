@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Présentation marketing V5</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #070e30;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 16px;
+}
+img {
+  width: 100%;
+  border-radius: 20px;
+  animation: apparition .35s ease;
+}
+@keyframes apparition {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+button {
+  background: linear-gradient(110deg,
+    #00bfff, #1649df, #a832e9);
+  color: white;
+  border: 1px solid #82c7ff;
+  border-radius: 25px;
+  padding: 14px 22px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px;
+}
+button:disabled { opacity: .35; }
+footer {
+  padding: 12px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<main>
+  <h3> Sécurité Swisscom — officielle</h3>
+
+  <p id="compteur">Page 1 / 5</p>
+
+  <img id="visuel" src="page1.jpg"
+       alt="Illustration de présentation">
+
+  <nav>
+    <button id="precedent" onclick="changer(-1)">
+      ← Précédent
+    </button>
+    <button id="suivant" onclick="changer(1)">
+      Suivant →
+    </button>
+  </nav>
+
+  <footer>
+    Maquette Officiel .
+    Opération réelle.
+  </footer>
+</main>
+
+<script>
+let page = 1;
+
+function afficher() {
+  document.getElementById("visuel").src =
+    "page" + page + ".jpg";
+
+  document.getElementById("compteur").textContent =
+    "Page " + page + " / 5";
+
+  document.getElementById("precedent").disabled =
+    page === 1;
+
+  document.getElementById("suivant").disabled =
+    page === 5;
+}
+
+function changer(direction) {
+  page = Math.max(1, Math.min(5, page + direction));
+  afficher();
+}
+
+afficher();
+</script>
+</body>
+</html>
