@@ -4,12 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Présentation V7</title>
+<title>Présentation V8 tactile</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -25,55 +23,59 @@ main {
   padding: 12px;
 }
 
-.page {
-  display: none;
-}
-
-.page:target {
-  display: block;
-  animation: apparition .35s ease;
-}
-
-#p1 {
-  display: block;
-}
-
-main:has(.page:target) .page:not(:target) {
-  display: none;
+.ecran {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
 }
 
 img {
-  display: block;
   width: 100%;
-  border-radius: 15px;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-a {
-  display: inline-block;
-  text-decoration: none;
-  color: white;
-  background: linear-gradient(120deg,#008fff,#3548de);
-  border: 1px solid #70bfff;
-  padding: 16px 25px;
-  border-radius: 22px;
-  margin: 8px;
-  touch-action: manipulation;
+.flash {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(100,190,255,.55);
+  box-shadow: 0 0 22px #00aaff;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  animation: flash .45s forwards;
 }
 
-a:active {
-  background: #63baff;
-  transform: scale(.96);
+@keyframes flash {
+  to { opacity: 0; }
 }
 
 @keyframes apparition {
-  from { opacity: 0; }
+  from { opacity: .2; }
   to { opacity: 1; }
 }
 
+button {
+  background: linear-gradient(120deg,#008fff,#3548de);
+  color: white;
+  border: 1px solid #70bfff;
+  padding: 15px 24px;
+  border-radius: 20px;
+  margin: 6px;
+  font-size: 16px;
+  touch-action: manipulation;
+}
+
+button:active {
+  background: #63baff;
+}
+
 footer {
-  padding: 15px;
   color: #aabbdd;
   font-size: 12px;
+  padding: 15px;
 }
 </style>
 </head>
@@ -81,46 +83,78 @@ footer {
 <body>
 <main>
 
-<h4>Concept web  —security officiel</h4>
+<h4>Concept Swisscom — Security officiel</h4>
 
-<section class="page" id="p1">
-  <img src="page1.jpg" alt="Page 1">
-  <p>Étape 1 / 5</p>
-  <a href="#p2">Commencer</a>
-</section>
+<p id="compteur">Étape 1 / 5</p>
 
-<section class="page" id="p2">
-  <img src="page2.jpg" alt="Page 2">
-  <p>Étape 2 / 5</p>
-  <a href="#p1">Retour</a>
-  <a href="#p3">Valider </a>
-</section>
+<div class="ecran" id="ecran">
+  <img id="image" src="page1.jpg"
+       alt="Présentation">
+</div>
 
-<section class="page" id="p3">
-  <img src="page3.jpg" alt="Page 3">
-  <p>Étape 3 / 5</p>
-  <a href="#p2">Retour</a>
-  <a href="#p4">Valider </a>
-</section>
-
-<section class="page" id="p4">
-  <img src="page4.jpg" alt="Page 4">
-  <p>Étape 4 / 5</p>
-  <a href="#p3">Retour</a>
-  <a href="#p5">Valider </a>
-</section>
-
-<section class="page" id="p5">
-  <img src="page5.jpg" alt="Page 5">
-  <p>Étape 5 / 5</p>
-  <a href="#p4">Retour</a>
-  <a href="#p1">Recommencer</a>
-</section>
+<button onclick="changer(-1)">Retour</button>
+<button id="suivant" onclick="avancer()">
+  Commencer
+</button>
 
 <footer>
-  projet — Securité contre collecte et la fuite de données.
+  Securuty web indépendant.
+  Aucune collecte de données.
 </footer>
 
 </main>
+
+<script>
+let page = 1;
+
+const ecran = document.getElementById("ecran");
+const image = document.getElementById("image");
+
+function afficher() {
+  image.src = "page" + page + ".jpg";
+
+  image.style.animation = "none";
+  void image.offsetWidth;
+  image.style.animation = "apparition .35s ease";
+
+  document.getElementById("compteur").textContent =
+    "Étape " + page + " / 5";
+
+  document.getElementById("suivant").textContent =
+    page === 1 ? "Commencer" :
+    page === 5 ? "Recommencer" :
+    "Valider";
+}
+
+function changer(direction) {
+  page = Math.max(1, Math.min(5,page + direction));
+  afficher();
+}
+
+function avancer() {
+  page = page === 5 ? 1 : page + 1;
+  afficher();
+}
+
+ecran.addEventListener("pointerdown", function(e) {
+  const rect = ecran.getBoundingClientRect();
+  const flash = document.createElement("span");
+
+  flash.className = "flash";
+  flash.style.left = (e.clientX - rect.left) + "px";
+  flash.style.top = (e.clientY - rect.top) + "px";
+
+  ecran.appendChild(flash);
+
+  setTimeout(() => flash.remove(),450);
+});
+
+ecran.addEventListener("click", function() {
+  if (page === 1) avancer();
+});
+
+afficher();
+</script>
+
 </body>
 </html>
