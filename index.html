@@ -3,79 +3,126 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Présentation V8 tactile</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Présentation V9</title>
 
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  background: #080e29;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+  margin:0;
+  background:#070e30;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
 }
 
 main {
-  max-width: 650px;
-  margin: auto;
-  padding: 12px;
-}
-
-.ecran {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
+  max-width:650px;
+  margin:auto;
+  padding:12px;
 }
 
 img {
-  width: 100%;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.flash {
-  position: absolute;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: rgba(100,190,255,.55);
-  box-shadow: 0 0 22px #00aaff;
-  pointer-events: none;
-  transform: translate(-50%,-50%);
-  animation: flash .45s forwards;
-}
-
-@keyframes flash {
-  to { opacity: 0; }
-}
-
-@keyframes apparition {
-  from { opacity: .2; }
-  to { opacity: 1; }
+  width:100%;
+  display:block;
+  border-radius:18px;
 }
 
 button {
-  background: linear-gradient(120deg,#008fff,#3548de);
-  color: white;
-  border: 1px solid #70bfff;
-  padding: 15px 24px;
-  border-radius: 20px;
-  margin: 6px;
-  font-size: 16px;
-  touch-action: manipulation;
+  background:linear-gradient(120deg,#008fff,#3548de);
+  color:white;
+  border:1px solid #65baff;
+  border-radius:18px;
+  padding:15px;
+  margin:5px;
+  font-size:17px;
+  cursor:pointer;
+  touch-action:manipulation;
 }
 
 button:active {
-  background: #63baff;
+  background:#65baff;
+  box-shadow:0 0 25px #008fff;
+}
+
+.ecran {
+  position:relative;
+  overflow:hidden;
+}
+
+.clavier {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin:18px 0;
+}
+
+.clavier button {
+  min-height:65px;
+  font-size:26px;
+  background:#173b78;
+}
+
+input {
+  width:100%;
+  background:#101e40;
+  color:white;
+  border:2px solid #65baff;
+  border-radius:16px;
+  padding:20px;
+  font-size:25px;
+  text-align:center;
+}
+
+.panneau {
+  background:linear-gradient(145deg,#07112f,#164caa);
+  border-radius:20px;
+  padding:22px;
+  min-height:400px;
+}
+
+.reference {
+  font-size:55px;
+  font-weight:bold;
+  text-shadow:0 0 20px #008fff;
+}
+
+.flash {
+  position:absolute;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:#65baff88;
+  box-shadow:0 0 25px #008fff;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  animation:flash .45s forwards;
+}
+
+@keyframes flash {
+  to { opacity:0; }
+}
+
+@keyframes apparition {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.animation {
+  animation:apparition .35s ease;
 }
 
 footer {
-  color: #aabbdd;
-  font-size: 12px;
-  padding: 15px;
+  color:#aabbdd;
+  font-size:12px;
+  padding:15px;
+}
+
+[hidden] {
+  display:none !important;
 }
 </style>
 </head>
@@ -83,78 +130,199 @@ footer {
 <body>
 <main>
 
-<h4>Concept Swisscom — Security officiel</h4>
+<h4>Concept marketing — Non officiel</h4>
 
-<p id="compteur">Étape 1 / 5</p>
+<p id="compteur"></p>
 
-<div class="ecran" id="ecran">
-  <img id="image" src="page1.jpg"
-       alt="Présentation">
-</div>
+<section id="visuels">
 
-<button onclick="changer(-1)">Retour</button>
-<button id="suivant" onclick="avancer()">
-  Commencer
-</button>
+  <div class="ecran" id="ecran">
+    <img id="image" src="page1.jpg"
+         alt="Visuel de présentation">
+  </div>
+
+</section>
+
+<section id="test" class="panneau" hidden>
+
+  <h2>Clavier de démonstration</h2>
+
+  <p>Utilisez uniquement une référence fictive.</p>
+
+  <input id="saisie"
+         type="text"
+         autocomplete="off"
+         placeholder="Saisie de test">
+
+  <div class="clavier" id="clavier"></div>
+
+  <button onclick="effacer()">Effacer</button>
+
+  <button onclick="validerTest()">Valider</button>
+
+</section>
+
+<section id="confirmation" class="panneau" hidden>
+
+  <div style="font-size:75px;color:#4ade80">✓</div>
+
+  <h2>DOSSIER FICTIF</h2>
+
+  <div class="reference">SW 44</div>
+
+  <h2 style="color:#4ade80">
+    Simulation validée
+  </h2>
+
+  <p>Aucun dossier réel enregistré.</p>
+
+</section>
+
+<nav>
+
+  <button id="retour" onclick="reculer()">
+    Retour
+  </button>
+
+  <button id="suivant" onclick="avancer()">
+    Commencer
+  </button>
+
+</nav>
 
 <footer>
-  Securuty web indépendant.
-  Aucune collecte de données.
+  Démonstration indépendante.
+  Aucun stockage ni transfert des saisies.
 </footer>
 
 </main>
 
 <script>
-let page = 1;
 
+let etape = 1;
+
+const images = {
+  1:"page1.jpg",
+  2:"page2.jpg",
+  3:"page3.jpg",
+  5:"page4.jpg",
+  6:"page5.jpg"
+};
+
+const saisie = document.getElementById("saisie");
 const ecran = document.getElementById("ecran");
-const image = document.getElementById("image");
 
 function afficher() {
-  image.src = "page" + page + ".jpg";
 
-  image.style.animation = "none";
-  void image.offsetWidth;
-  image.style.animation = "apparition .35s ease";
+  saisie.value = "";
 
   document.getElementById("compteur").textContent =
-    "Étape " + page + " / 5";
+    "Étape " + etape + " / 7";
+
+  document.getElementById("visuels").hidden =
+    !images[etape];
+
+  document.getElementById("test").hidden =
+    etape !== 4;
+
+  document.getElementById("confirmation").hidden =
+    etape !== 7;
+
+  if (images[etape]) {
+
+    const image = document.getElementById("image");
+
+    image.src = images[etape];
+
+    image.classList.remove("animation");
+    void image.offsetWidth;
+    image.classList.add("animation");
+  }
+
+  document.getElementById("retour").disabled =
+    etape === 1;
+
+  document.getElementById("suivant").hidden =
+    etape === 4;
 
   document.getElementById("suivant").textContent =
-    page === 1 ? "Commencer" :
-    page === 5 ? "Recommencer" :
-    "Valider";
-}
-
-function changer(direction) {
-  page = Math.max(1, Math.min(5,page + direction));
-  afficher();
+    etape === 1 ? "Commencer" :
+    etape === 6 ? "Valider la simulation" :
+    etape === 7 ? "Recommencer" :
+    "Suivant";
 }
 
 function avancer() {
-  page = page === 5 ? 1 : page + 1;
+  etape = etape === 7 ? 1 : etape + 1;
   afficher();
 }
 
-ecran.addEventListener("pointerdown", function(e) {
+function reculer() {
+  etape = Math.max(1,etape - 1);
+  afficher();
+}
+
+function effacer() {
+  saisie.value = "";
+}
+
+function validerTest() {
+  saisie.value = "";
+  etape = 5;
+  afficher();
+}
+
+const clavier = document.getElementById("clavier");
+
+["1","2","3","4","5","6","7","8","9","C","0","⌫"]
+.forEach(touche => {
+
+  const bouton = document.createElement("button");
+
+  bouton.textContent = touche;
+
+  bouton.onclick = function() {
+
+    bouton.style.background = "#008fff";
+    bouton.style.boxShadow = "0 0 25px #008fff";
+
+    setTimeout(() => {
+      bouton.style.background = "#173b78";
+      bouton.style.boxShadow = "none";
+    },250);
+
+    if (touche === "C") {
+      effacer();
+    } else if (touche === "⌫") {
+      saisie.value = saisie.value.slice(0,-1);
+    } else {
+      saisie.value += touche;
+    }
+  };
+
+  clavier.appendChild(bouton);
+});
+
+ecran.addEventListener("pointerdown",function(e) {
+
   const rect = ecran.getBoundingClientRect();
   const flash = document.createElement("span");
 
   flash.className = "flash";
-  flash.style.left = (e.clientX - rect.left) + "px";
-  flash.style.top = (e.clientY - rect.top) + "px";
+  flash.style.left = (e.clientX-rect.left)+"px";
+  flash.style.top = (e.clientY-rect.top)+"px";
 
   ecran.appendChild(flash);
 
-  setTimeout(() => flash.remove(),450);
+  setTimeout(()=>flash.remove(),450);
 });
 
-ecran.addEventListener("click", function() {
-  if (page === 1) avancer();
+ecran.addEventListener("click",function() {
+  if (etape === 1) avancer();
 });
 
 afficher();
-</script>
 
+</script>
 </body>
 </html>
