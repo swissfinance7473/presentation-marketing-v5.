@@ -4,14 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swisscom - Concept security officiel</title>
+<title>Présentation V7</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: #070e30;
+  background: #080e29;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
@@ -20,46 +22,58 @@ body {
 main {
   max-width: 650px;
   margin: auto;
-  padding: 15px;
+  padding: 12px;
+}
+
+.page {
+  display: none;
+}
+
+.page:target {
+  display: block;
+  animation: apparition .35s ease;
+}
+
+#p1 {
+  display: block;
+}
+
+main:has(.page:target) .page:not(:target) {
+  display: none;
 }
 
 img {
+  display: block;
   width: 100%;
-  border-radius: 18px;
-  animation: transition .4s ease;
+  border-radius: 15px;
 }
 
-@keyframes transition {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-button {
-  background: linear-gradient(120deg,
-    #008fff, #3548de);
+a {
+  display: inline-block;
+  text-decoration: none;
   color: white;
+  background: linear-gradient(120deg,#008fff,#3548de);
   border: 1px solid #70bfff;
-  border-radius: 24px;
-  padding: 15px 22px;
-  font-size: 16px;
-  margin: 5px;
-  cursor: pointer;
+  padding: 16px 25px;
+  border-radius: 22px;
+  margin: 8px;
+  touch-action: manipulation;
 }
 
-button:disabled {
-  opacity: .3;
+a:active {
+  background: #63baff;
+  transform: scale(.96);
+}
+
+@keyframes apparition {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 footer {
-  font-size: 12px;
   padding: 15px;
   color: #aabbdd;
+  font-size: 12px;
 }
 </style>
 </head>
@@ -67,64 +81,46 @@ footer {
 <body>
 <main>
 
-<h3>Concept — officiel</h3>
+<h4>Concept web  —security officiel</h4>
 
-<p id="compteur">Page 1 / 5</p>
+<section class="page" id="p1">
+  <img src="page1.jpg" alt="Page 1">
+  <p>Étape 1 / 5</p>
+  <a href="#p2">Commencer</a>
+</section>
 
-<img id="visuel" src="page1.jpg"
-     alt="Présentation marketing">
+<section class="page" id="p2">
+  <img src="page2.jpg" alt="Page 2">
+  <p>Étape 2 / 5</p>
+  <a href="#p1">Retour</a>
+  <a href="#p3">Valider </a>
+</section>
 
-<nav>
-  <button id="precedent" onclick="changer(-1)">
-    Retour
-  </button>
+<section class="page" id="p3">
+  <img src="page3.jpg" alt="Page 3">
+  <p>Étape 3 / 5</p>
+  <a href="#p2">Retour</a>
+  <a href="#p4">Valider </a>
+</section>
 
-  <button id="suivant" onclick="avancer()">
-    Commencer
-  </button>
-</nav>
+<section class="page" id="p4">
+  <img src="page4.jpg" alt="Page 4">
+  <p>Étape 4 / 5</p>
+  <a href="#p3">Retour</a>
+  <a href="#p5">Valider </a>
+</section>
+
+<section class="page" id="p5">
+  <img src="page5.jpg" alt="Page 5">
+  <p>Étape 5 / 5</p>
+  <a href="#p4">Retour</a>
+  <a href="#p1">Recommencer</a>
+</section>
 
 <footer>
-  Présentation officiel .
-  Opération contre la collecte et la fuite de données.
+  projet — Securité contre collecte et la fuite de données.
 </footer>
 
 </main>
-
-<script>
-let page = 1;
-
-function afficher() {
-  const image = document.getElementById("visuel");
-
-  image.src = "page" + page + ".jpg";
-
-  image.style.animation = "none";
-  void image.offsetWidth;
-  image.style.animation = "transition .4s ease";
-
-  document.getElementById("compteur").textContent =
-    "Page " + page + " / 5";
-
-  document.getElementById("precedent").disabled =
-    page === 1;
-
-  document.getElementById("suivant").textContent =
-    page === 1 ? "Commencer" :
-    page === 5 ? "Recommencer" : "Suivant";
-}
-
-function changer(direction) {
-  page = Math.max(1, Math.min(5, page + direction));
-  afficher();
-}
-
-function avancer() {
-  page = page === 5 ? 1 : page + 1;
-  afficher();
-}
-
-afficher();
-</script>
 </body>
 </html>
