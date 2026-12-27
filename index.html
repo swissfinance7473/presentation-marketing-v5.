@@ -2,325 +2,174 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
-
-<title>Présentation V9</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swisscom sécurité</title>
 <style>
-* { box-sizing:border-box; }
-
+* { box-sizing: border-box; }
 body {
-  margin:0;
-  background:#070e30;
-  color:white;
-  font-family:Arial,sans-serif;
-  text-align:center;
+  margin: 0;
+  background: #edf2fa;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
-
+header {
+  background: #123b70;
+  color: white;
+  padding: 14px;
+  font-weight: bold;
+}
 main {
-  max-width:650px;
-  margin:auto;
-  padding:12px;
+  max-width: 550px;
+  margin: auto;
 }
-
 img {
-  width:100%;
-  display:block;
-  border-radius:18px;
+  width: 100%;
+  display: block;
 }
-
+.panel {
+  padding: 24px 12px;
+}
+.display {
+  background: white;
+  padding: 20px;
+  border: 1px solid #bac8db;
+  border-radius: 12px;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.keyboard {
+  display: grid;
+  gap: 6px;
+}
 button {
-  background:linear-gradient(120deg,#008fff,#3548de);
-  color:white;
-  border:1px solid #65baff;
-  border-radius:18px;
-  padding:15px;
-  margin:5px;
-  font-size:17px;
-  cursor:pointer;
-  touch-action:manipulation;
+  background: #123b70;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px;
+  font-size: 16px;
+  cursor: pointer;
 }
-
-button:active {
-  background:#65baff;
-  box-shadow:0 0 25px #008fff;
+.keyboard button {
+  background: white;
+  color: #123b70;
+  padding: 12px 0;
+  border: 1px solid #ccd6e5;
 }
-
-.ecran {
-  position:relative;
-  overflow:hidden;
+.actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px 12px;
 }
-
-.clavier {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:6px;
-  margin:18px 0;
-}
-
-.clavier button {
-  min-height:65px;
-  font-size:26px;
-  background:#173b78;
-}
-
-input {
-  width:100%;
-  background:#101e40;
-  color:white;
-  border:2px solid #65baff;
-  border-radius:16px;
-  padding:20px;
-  font-size:25px;
-  text-align:center;
-}
-
-.panneau {
-  background:linear-gradient(145deg,#07112f,#164caa);
-  border-radius:20px;
-  padding:22px;
-  min-height:400px;
-}
-
-.reference {
-  font-size:55px;
-  font-weight:bold;
-  text-shadow:0 0 20px #008fff;
-}
-
-.flash {
-  position:absolute;
-  width:45px;
-  height:45px;
-  border-radius:50%;
-  background:#65baff88;
-  box-shadow:0 0 25px #008fff;
-  pointer-events:none;
-  transform:translate(-50%,-50%);
-  animation:flash .45s forwards;
-}
-
-@keyframes flash {
-  to { opacity:0; }
-}
-
-@keyframes apparition {
-  from { opacity:0; transform:translateY(8px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-.animation {
-  animation:apparition .35s ease;
-}
-
-footer {
-  color:#aabbdd;
-  font-size:12px;
-  padding:15px;
-}
-
-[hidden] {
-  display:none !important;
+.actions button { flex: 1; }
+.cancel { background: #64748b; }
+small {
+  display: block;
+  padding: 12px;
+  color: #526174;
 }
 </style>
 </head>
-
 <body>
+
+<header>SWISSCOM OFFICIELLE — </header>
+
 <main>
+<div id="screen"></div>
 
-<h4>Web Sécurité Swisscom — Officiel</h4>
-
-<p id="compteur"></p>
-
-<section id="visuels">
-
-  <div class="ecran" id="ecran">
-    <img id="image" src="page1.pgn"
-         alt="Visuel de présentation">
-  </div>
-
-</section>
-
-<section id="test" class="panneau" hidden>
-
-  <h2>Clavier</h2>
-
-  <p>Utilisez uniquement votre référence.</p>
-
-  <input id="saisie"
-         type="text"
-         autocomplete="on"
-         placeholder="Saisie NIP ">
-
-  <div class="clavier" id="clavier"></div>
-
-  <button onclick="effacer()">Effacer</button>
-
-  <button onclick="validerTest()">Valider</button>
-
-</section>
-
-<section id="confirmation" class="panneau" hidden>
-
-  <div style="font-size:75px;color:#4ade80">✓</div>
-
-  <h2>DOSSIER SW44 remboursement en cours </h2>
-
-  <div class="reference">SW 44</div>
-
-  <h2 style="color:#4ade80">
-    Etape validée
-  </h2>
-
-  <p>Votre dossier est enregistré.</p>
-
-</section>
-
-<nav>
-
-  <button id="retour" onclick="reculer()">
-    Retour
+<div class="actions">
+  <button class="cancel" onclick="back()">
+    Annuler
   </button>
-
-  <button id="suivant" onclick="avancer()">
-    Commencer
+  <button onclick="next()">
+    Valider
   </button>
+</div>
 
-</nav>
-
-<footer>
-  Stockage transfert des données au service swisscom et bancaire.
-</footer>
-
+<small id="counter"></small>
+<small>Swiscom locale — web security</small>
 </main>
 
 <script>
+const screens = [
+  "page1.png",
+  "page2.png",
+  "alpha",
+  "page3.png",
+  "numeric",
+  "page4.png",
+  "page5.png",
+  "page6.png",
+  "page7.png"
+];
 
-let etape = 1;
+let step = 0;
 
-const images = {
-  1:"page1.png",
-  2:"page2.png",
-  3:"page3.png",
-  5:"page4.png",
-  6:"page5.png"
-};
+function render() {
+  const screen = document.getElementById("screen");
+  const current = screens[step];
 
-const saisie = document.getElementById("saisie");
-const ecran = document.getElementById("ecran");
+  if (current === "alpha" || current === "numeric") {
+    const alpha = current === "alpha";
 
-function afficher() {
+    screen.innerHTML = `
+      <div class="panel">
+        <h2>${alpha ? "Dossier SW44" : "Clavier Validation NIP"}</h2>
+        <div class="display" id="display">—</div>
+        <div class="keyboard" id="keyboard"></div>
+        <p>Appuyez sur une touche pour afficher
+        la valeur.</p>
+        <button onclick="reset()">Effacer</button>
+      </div>
+    `;
 
-  saisie.value = "";
+    const keys = alpha
+      ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+      : "1234567890";
 
-  document.getElementById("compteur").textContent =
-    "Étape " + etape + " / 7";
+    const keyboard = document.getElementById("keyboard");
+    keyboard.style.gridTemplateColumns =
+      alpha ? "repeat(6,1fr)" : "repeat(3,1fr)";
 
-  document.getElementById("visuels").hidden =
-    !images[etape];
+    for (const key of keys) {
+      const button = document.createElement("button");
+      button.textContent = key;
+      button.onclick = () => {
+        document.getElementById("display").textContent =
+          alpha ? "DEMO-0044" : "0000";
+      };
+      keyboard.appendChild(button);
+    }
 
-  document.getElementById("test").hidden =
-    etape !== 4;
-
-  document.getElementById("confirmation").hidden =
-    etape !== 7;
-
-  if (images[etape]) {
-
-    const image = document.getElementById("image");
-
-    image.src = images[etape];
-
-    image.classList.remove("animation");
-    void image.offsetWidth;
-    image.classList.add("animation");
+  } else {
+    screen.innerHTML =
+      `<img src="${current}" alt="interface security swisscom">`;
   }
 
-  document.getElementById("retour").disabled =
-    etape === 1;
-
-  document.getElementById("suivant").hidden =
-    etape === 4;
-
-  document.getElementById("suivant").textContent =
-    etape === 1 ? "Commencer" :
-    etape === 6 ? "Valider" :
-    etape === 7 ? "Recommencer" :
-    "Suivant";
+  document.getElementById("counter").textContent =
+    `Écran ${step + 1} / ${screens.length}`;
 }
 
-function avancer() {
-  etape = etape === 7 ? 1 : etape + 1;
-  afficher();
+function reset() {
+  document.getElementById("display").textContent = "—";
 }
 
-function reculer() {
-  etape = Math.max(1,etape - 1);
-  afficher();
+function next() {
+  if (step < screens.length - 1) {
+    step++;
+  } else {
+    step = 0;
+  }
+  render();
 }
 
-function effacer() {
-  saisie.value = "";
+function back() {
+  step = Math.max(0, step - 1);
+  render();
 }
 
-function validerTest() {
-  saisie.value = "";
-  etape = 5;
-  afficher();
-}
-
-const clavier = document.getElementById("clavier");
-
-["1","2","3","4","5","6","7","8","9","C","0","⌫"]
-.forEach(touche => {
-
-  const bouton = document.createElement("button");
-
-  bouton.textContent = touche;
-
-  bouton.onclick = function() {
-
-    bouton.style.background = "#008fff";
-    bouton.style.boxShadow = "0 0 25px #008fff";
-
-    setTimeout(() => {
-      bouton.style.background = "#173b78";
-      bouton.style.boxShadow = "none";
-    },250);
-
-    if (touche === "C") {
-      effacer();
-    } else if (touche === "⌫") {
-      saisie.value = saisie.value.slice(0,-1);
-    } else {
-      saisie.value += touche;
-    }
-  };
-
-  clavier.appendChild(bouton);
-});
-
-ecran.addEventListener("pointerdown",function(e) {
-
-  const rect = ecran.getBoundingClientRect();
-  const flash = document.createElement("span");
-
-  flash.className = "flash";
-  flash.style.left = (e.clientX-rect.left)+"px";
-  flash.style.top = (e.clientY-rect.top)+"px";
-
-  ecran.appendChild(flash);
-
-  setTimeout(()=>flash.remove(),450);
-});
-
-ecran.addEventListener("click",function() {
-  if (etape === 1) avancer();
-});
-
-afficher();
-
+render();
 </script>
+
 </body>
 </html>
