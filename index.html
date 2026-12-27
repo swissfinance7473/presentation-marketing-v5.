@@ -135,9 +135,9 @@ function render() {
       const button = document.createElement("button");
       button.textContent = key;
       button.onclick = () => {
-        document.getElementById("display").textContent =
-          alpha ? "SW44" : "1234567890";
-      };
+    document.getElementById("display").textContent =
+        "Touche testée : " + key;
+};
       keyboard.appendChild(button);
     }
 
