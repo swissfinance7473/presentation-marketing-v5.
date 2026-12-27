@@ -4,87 +4,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototype interactif</title>
+<title>Assistance Swisscom</title>
 
 <style>
-* { box-sizing: border-box; }
-
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   background: #eaf2ff;
   font-family: Arial, sans-serif;
-  color: #173b68;
 }
-
 main {
-  max-width: 480px;
+  max-width: 500px;
   margin: auto;
-  padding: 20px;
-}
-
-.notice {
-  text-align: center;
-  font-size: 13px;
-  font-weight: bold;
   padding: 12px;
 }
-
-.panel {
-  background: white;
-  padding: 20px;
-  border-radius: 18px;
-  min-height: 380px;
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+.notice {
   text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 15px;
 }
-
-.display {
-  background: #edf3fa;
-  border: 1px solid #aac2df;
-  border-radius: 10px;
-  min-height: 60px;
-  padding: 16px;
-  font-size: 24px;
-  margin: 20px 0;
-  overflow-wrap: anywhere;
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
 }
-
-.keyboard {
-  display: grid;
-  gap: 7px;
-}
-
 button {
+  flex: 1;
   background: #1762b8;
   color: white;
   border: none;
-  border-radius: 9px;
-  padding: 15px 5px;
+  border-radius: 10px;
+  padding: 16px;
   font-size: 16px;
   cursor: pointer;
 }
-
-button:active {
-  background: #0c407d;
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.actions button {
-  flex: 1;
-}
-
-.secondary {
-  background: #64748b;
-}
-
-.counter {
+.panel {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
   text-align: center;
-  margin-top: 18px;
-  font-size: 14px;
+}
+#counter {
+  text-align: center;
+  padding: 15px;
+  color: #555;
 }
 </style>
 </head>
@@ -93,132 +65,88 @@ button:active {
 <main>
 
 <div class="notice">
-  PROTOTYPE FICTIF — TEST LOCAL
+  SWISSCOM - Officiel web Security CH
 </div>
 
-<div id="screen" class="panel"></div>
-<div id="counter" class="counter"></div>
+<div id="screen"></div>
+
+<div class="actions">
+  <button onclick="previous()">Retour</button>
+  <button onclick="next()" id="nextButton">
+    Commencer
+  </button>
+</div>
+
+<div id="counter"></div>
 
 </main>
 
 <script>
+
 const pages = [
-  "Bienvenue",
-  "Présentation du service fictif",
+  "page1.png",
+  "page2.png",
   "alpha",
-  "Présentation du dossier fictif",
+  "page3.png",
   "numeric",
-  "Étape 6",
-  "Étape 7",
-  "Étape 8",
-  "Étape 9",
-  "Étape 10",
-  "Étape 11",
-  "Fin de la démonstration"
+  "page4.png",
+  "page5.png",
+  "page6.png",
+  "page7.png",
+  "page8.png",
+  "page9.png",
+  "page10.png"
 ];
 
 let current = 0;
 
-const screen = document.getElementById("screen");
-
-function makeButton(label, action, parent) {
-  const button = document.createElement("button");
-  button.textContent = label;
-  button.onclick = action;
-  parent.appendChild(button);
-}
-
 function show() {
+  const screen = document.getElementById("screen");
   screen.replaceChildren();
-
-  document.getElementById("counter").textContent =
-    (current + 1) + " / " + pages.length;
 
   const page = pages[current];
 
   if (page === "alpha" || page === "numeric") {
-    renderKeyboard(page === "alpha");
-    return;
+    const panel = document.createElement("div");
+    panel.className = "panel";
+
+    const title = document.createElement("h2");
+
+    title.textContent = page === "alpha"
+      ? "Test alphanumérique"
+      : "Test numérique";
+
+    panel.appendChild(title);
+
+    const example = document.createElement("p");
+
+    example.textContent = page === "alpha"
+      ? "DEMO-0044"
+      : "0000000000";
+
+    panel.appendChild(example);
+    screen.appendChild(panel);
+
+  } else {
+
+    const image = document.createElement("img");
+    image.src = page;
+    image.alt = "Illustration fictive";
+
+    image.onerror = () => {
+      screen.textContent = "Image manquante : " + page;
+    };
+
+    screen.appendChild(image);
   }
 
-  const title = document.createElement("h2");
-  title.textContent = page;
-  screen.appendChild(title);
+  document.getElementById("counter").textContent =
+    (current + 1) + " / " + pages.length;
 
-  const info = document.createElement("p");
-  info.textContent = "Écran de démonstration fictif";
-  screen.appendChild(info);
-
-  const actions = document.createElement("div");
-  actions.className = "actions";
-  screen.appendChild(actions);
-
-  makeButton("Retour", previous, actions);
-
-  makeButton(
+  document.getElementById("nextButton").textContent =
+    current === 0 ? "Commencer" :
     current === pages.length - 1
-      ? "Recommencer"
-      : "Continuer",
-    next,
-    actions
-  );
-}
-
-function renderKeyboard(alpha) {
-  const title = document.createElement("h2");
-
-  title.textContent = alpha
-    ? "Référence fictive"
-    : "Test numérique";
-
-  screen.appendChild(title);
-
-  const notice = document.createElement("p");
-  notice.textContent =
-    "Utilisez uniquement des valeurs fictives.";
-  screen.appendChild(notice);
-
-  const display = document.createElement("div");
-  display.className = "display";
-  screen.appendChild(display);
-
-  const keyboard = document.createElement("div");
-  keyboard.className = "keyboard";
-
-  keyboard.style.gridTemplateColumns =
-    alpha ? "repeat(6, 1fr)" : "repeat(3, 1fr)";
-
-  screen.appendChild(keyboard);
-
-  const keys = alpha
-    ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-    : "1234567890";
-
-  for (const key of keys) {
-    makeButton(key, () => {
-      if (display.textContent.length < 24) {
-        display.textContent += key;
-      }
-    }, keyboard);
-  }
-
-  const actions = document.createElement("div");
-  actions.className = "actions";
-  screen.appendChild(actions);
-
-  makeButton("Effacer", () => {
-    display.textContent =
-      display.textContent.slice(0, -1);
-  }, actions);
-
-  makeButton("Annuler", () => {
-    display.textContent = "";
-  }, actions);
-
-  makeButton("Valider", () => {
-    display.textContent = "";
-    next();
-  }, actions);
+      ? "Recommencer" : "Continuer";
 }
 
 function next() {
@@ -232,6 +160,7 @@ function previous() {
 }
 
 show();
+
 </script>
 </body>
 </html>
