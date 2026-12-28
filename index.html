@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galerie - Démonstration fictive</title>
+<title>Assistant - Démonstration</title>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -15,80 +16,206 @@ body {
 main {
   max-width: 500px;
   margin: auto;
-  padding: 15px;
+  padding: 12px;
   text-align: center;
 }
 img {
   width: 100%;
   border-radius: 15px;
-  display: block;
 }
-.actions {
+.panel {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+}
+.row {
   display: flex;
-  gap: 10px;
-  margin-top: 15px;
+  gap: 4px;
+  margin: 8px 0;
 }
 button {
   flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 0;
   background: #1762b8;
   color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 16px;
-  font-size: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
 }
-#counter {
+button:active {
+  opacity: 0.6;
+}
+.key {
+  background: #eaf2ff;
+  color: #17365d;
+  font-size: 18px;
+  font-weight: bold;
+}
+.numeric .key {
+  font-size: 28px;
+  padding: 22px 0;
+}
+#display {
+  padding: 20px;
+  min-height: 65px;
+  border: 2px solid #ccd9eb;
+  border-radius: 10px;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+small {
+  display: block;
   padding: 15px;
 }
 </style>
 </head>
 <body>
 <main>
-<h2>DÉMONSTRATION FICTIVE</h2>
-<p>Galerie des illustrations</p>
-<div id="screen"></div>
 
-<div class="actions">
-  <button onclick="previous()">Retour</button>
-  <button onclick="next()">Continuer</button>
+<h2>DÉMONSTRATION FICTIVE</h2>
+
+<div class="row">
+  <button onclick="gallery()">Galerie</button>
+  <button onclick="keyboard('alpha')">AZERTY</button>
+  <button onclick="keyboard('numeric')">Numérique</button>
 </div>
 
-<div id="counter"></div>
+<div id="screen" class="panel"></div>
+
+<small>Prototype de test indépendant</small>
+
 </main>
 
 <script>
 let current = 1;
+let value = "";
+const screen = document.getElementById("screen");
 
-function show() {
-  const screen = document.getElementById("screen");
+function gallery() {
+  value = "";
   screen.replaceChildren();
 
-  const image = document.createElement("img");
-  image.src = "page" + current + ".png";
-  image.alt = "Illustration " + current;
+  const img = document.createElement("img");
+  img.src = "page" + current + ".png";
+  img.alt = "Illustration " + current;
 
-  image.onerror = () => {
-    screen.textContent =
-      "Illustration " + current + " indisponible";
+  const counter = document.createElement("p");
+  counter.textContent = current + " / 10";
+
+  const row = document.createElement("div");
+  row.className = "row";
+
+  const back = document.createElement("button");
+  back.textContent = "Retour";
+  back.onclick = () => {
+    current = Math.max(1, current - 1);
+    gallery();
   };
 
-  screen.appendChild(image);
+  const next = document.createElement("button");
+  next.textContent = "Continuer";
+  next.onclick = () => {
+    current = current === 10 ? 1 : current + 1;
+    gallery();
+  };
 
-  document.getElementById("counter").textContent =
-    current + " / 10";
+  row.append(back, next);
+  screen.append(img, row, counter);
 }
 
-function next() {
-  current = current === 10 ? 1 : current + 1;
-  show();
+function keyboard(mode) {
+  value = "";
+  screen.replaceChildren();
+
+  const title = document.createElement("h2");
+  title.textContent = mode === "alpha"
+    ? "Test AZERTY"
+    : "Test numérique";
+
+  const display = document.createElement("div");
+  display.id = "display";
+  display.textContent = "Saisie fictive";
+
+  screen.append(title, display);
+
+  function refresh() {
+    display.textContent = value || "Saisie fictive";
+  }
+
+  function addRow(keys) {
+    const row = document.createElement("div");
+    row.className = "row";
+
+    if (mode === "numeric") {
+      row.classList.add("numeric");
+    }
+
+    keys.forEach(key => {
+      const btn = document.createElement("button");
+      btn.className = "key";
+      btn.textContent = key;
+
+      btn.onclick = () => {
+        if (key === "⌫") {
+          value = value.slice(0, -1);
+        } else if (key === "Espace") {
+          value += " ";
+        } else {
+          value += key;
+        }
+        refresh();
+      };
+
+      row.appendChild(btn);
+    });
+
+    screen.appendChild(row);
+  }
+
+  if (mode === "alpha") {
+    addRow("1234567890".split(""));
+    addRow("AZERTYUIOP".split(""));
+    addRow("QSDFGHJKLM".split(""));
+    addRow("WXCVBN-".split(""));
+    addRow(["Espace", "⌫"]);
+  } else {
+    addRow(["1", "2", "3"]);
+    addRow(["4", "5", "6"]);
+    addRow(["7", "8", "9"]);
+    addRow(["*", "0", "#"]);
+    addRow(["⌫"]);
+  }
+
+  const row = document.createElement("div");
+  row.className = "row";
+
+  const cancel = document.createElement("button");
+  cancel.textContent = "Annuler";
+  cancel.onclick = () => {
+    value = "";
+    refresh();
+  };
+
+  const validate = document.createElement("button");
+  validate.textContent = "Valider";
+  validate.onclick = () => {
+    value = "";
+    display.textContent = "Test validé ✓";
+  };
+
+  row.append(cancel, validate);
+  screen.appendChild(row);
+
+  const note = document.createElement("small");
+  note.textContent =
+    "Valeurs fictives uniquement. Aucun stockage ni transmission.";
+
+  screen.appendChild(note);
 }
 
-function previous() {
-  current = Math.max(1, current - 1);
-  show();
-}
-
-show();
+gallery();
 </script>
 </body>
 </html>
