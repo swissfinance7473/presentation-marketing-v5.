@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assistance Swisscom</title>
+<title>Assistant - Prototype fictif</title>
 
 <style>
 * {
@@ -14,23 +14,28 @@ body {
   margin: 0;
   background: #eaf2ff;
   font-family: Arial, sans-serif;
+  color: #17365d;
 }
 main {
   max-width: 500px;
   margin: auto;
   padding: 12px;
 }
-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 12px;
-}
 .notice {
   text-align: center;
   font-size: 20px;
   font-weight: bold;
-  padding: 15px;
+  padding: 18px;
+}
+.panel {
+  background: white;
+  border-radius: 15px;
+  padding: 25px 10px;
+  text-align: center;
+}
+.illustration {
+  font-size: 90px;
+  padding: 45px 0;
 }
 .actions {
   display: flex;
@@ -43,19 +48,47 @@ button {
   color: white;
   border: none;
   border-radius: 10px;
-  padding: 16px;
+  padding: 16px 0;
   font-size: 16px;
   cursor: pointer;
+  touch-action: manipulation;
 }
-.panel {
-  background: white;
-  border-radius: 15px;
-  padding: 30px;
-  text-align: center;
+button:active {
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+.keyrow {
+  display: flex;
+  gap: 4px;
+  margin: 7px 0;
+}
+.keyrow button {
+  background: #eaf2ff;
+  color: #17365d;
+  min-width: 0;
+  font-weight: bold;
+}
+.numeric button {
+  font-size: 28px;
+  padding: 22px 0;
+}
+.display {
+  border: 2px solid #ccd9eb;
+  border-radius: 10px;
+  min-height: 65px;
+  padding: 18px 8px;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+  margin-bottom: 20px;
 }
 #counter {
   text-align: center;
   padding: 15px;
+  color: #555;
+}
+small {
+  display: block;
+  margin-top: 18px;
   color: #555;
 }
 </style>
@@ -65,7 +98,7 @@ button {
 <main>
 
 <div class="notice">
-  SWISSCOM - Officiel web Security CH
+  DÉMONSTRATION FICTIVE
 </div>
 
 <div id="screen"></div>
@@ -82,62 +115,142 @@ button {
 </main>
 
 <script>
-
 const pages = [
-  "page1.png",
-  "page2.png",
+  ["👋", "Bonjour, bienvenue sur votre assistant"],
+  ["💡", "Présentation du prototype"],
   "alpha",
-  "page3.png",
+  ["🧩", "Étape 3"],
   "numeric",
-  "page4.png",
-  "page5.png",
-  "page6.png",
-  "page7.png",
-  "page8.png",
-  "page9.png",
-  "page10.png"
+  ["⚙️", "Étape 4"],
+  ["🖥️", "Étape 5"],
+  ["📋", "Étape 6"],
+  ["🔎", "Étape 7"],
+  ["💬", "Étape 8"],
+  ["⭐", "Étape 9"],
+  ["🏁", "Fin de la démonstration"]
 ];
 
 let current = 0;
+let value = "";
 
 function show() {
+  value = "";
+
   const screen = document.getElementById("screen");
   screen.replaceChildren();
 
   const page = pages[current];
 
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  screen.appendChild(panel);
+
   if (page === "alpha" || page === "numeric") {
-    const panel = document.createElement("div");
-    panel.className = "panel";
 
     const title = document.createElement("h2");
 
     title.textContent = page === "alpha"
-      ? "Test alphanumérique"
-      : "Test numérique";
+      ? "Clavier alphanumérique"
+      : "Clavier numérique";
 
     panel.appendChild(title);
 
-    const example = document.createElement("p");
+    const display = document.createElement("div");
+    display.className = "display";
+    display.textContent = "Saisie de test";
+    panel.appendChild(display);
 
-    example.textContent = page === "alpha"
-      ? "DEMO-0044"
-      : "0000000000";
+    function refresh() {
+      display.textContent = value || "Saisie de test";
+    }
 
-    panel.appendChild(example);
-    screen.appendChild(panel);
+    function addRow(keys) {
+      const row = document.createElement("div");
+      row.className = "keyrow";
+
+      if (page === "numeric") {
+        row.classList.add("numeric");
+      }
+
+      keys.forEach(key => {
+        const button = document.createElement("button");
+        button.textContent = key;
+
+        button.onclick = () => {
+          if (key === "⌫") {
+            value = value.slice(0, -1);
+          } else if (key === "Espace") {
+            value += " ";
+          } else {
+            value += key;
+          }
+
+          refresh();
+        };
+
+        row.appendChild(button);
+      });
+
+      panel.appendChild(row);
+    }
+
+    if (page === "alpha") {
+
+      addRow("1234567890".split(""));
+      addRow("AZERTYUIOP".split(""));
+      addRow("QSDFGHJKLM".split(""));
+      addRow("WXCVBN-".split(""));
+      addRow(["Espace", "⌫"]);
+
+    } else {
+
+      addRow(["1", "2", "3"]);
+      addRow(["4", "5", "6"]);
+      addRow(["7", "8", "9"]);
+      addRow(["*", "0", "#"]);
+      addRow(["⌫"]);
+
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const cancel = document.createElement("button");
+    cancel.textContent = "Annuler";
+
+    cancel.onclick = () => {
+      value = "";
+      refresh();
+    };
+
+    const validate = document.createElement("button");
+    validate.textContent = "Valider";
+
+    validate.onclick = () => {
+      value = "";
+      display.textContent = "Test validé ✓";
+    };
+
+    actions.append(cancel, validate);
+    panel.appendChild(actions);
+
+    const note = document.createElement("small");
+    note.textContent =
+      "Utilisez uniquement des valeurs fictives. Aucun enregistrement.";
+
+    panel.appendChild(note);
 
   } else {
 
-    const image = document.createElement("img");
-    image.src = page;
-    image.alt = "Illustration fictive";
+    const illustration = document.createElement("div");
+    illustration.className = "illustration";
+    illustration.textContent = page[0];
 
-    image.onerror = () => {
-      screen.textContent = "Image manquante : " + page;
-    };
+    const title = document.createElement("h2");
+    title.textContent = page[1];
 
-    screen.appendChild(image);
+    panel.append(illustration, title);
+
   }
 
   document.getElementById("counter").textContent =
@@ -160,7 +273,6 @@ function previous() {
 }
 
 show();
-
 </script>
 </body>
 </html>
