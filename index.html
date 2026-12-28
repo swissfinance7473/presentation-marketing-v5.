@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assistant - Démonstration</title>
+<title>Assistant Securité - SWISSCOM </title>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -74,7 +74,7 @@ small {
 <body>
 <main>
 
-<h2>DÉMONSTRATION FICTIVE</h2>
+<h2>ASSISTANCE OFFICIELLE SWISSCOM </h2>
 
 <div class="row">
   <button onclick="gallery()">Galerie</button>
@@ -131,17 +131,17 @@ function keyboard(mode) {
 
   const title = document.createElement("h2");
   title.textContent = mode === "alpha"
-    ? "Test AZERTY"
-    : "Test numérique";
+    ? "AZERTY"
+    : "numérique";
 
   const display = document.createElement("div");
   display.id = "display";
-  display.textContent = "Saisie fictive";
+  display.textContent = "Saisissez numero de dossier";
 
   screen.append(title, display);
 
   function refresh() {
-    display.textContent = value || "Saisie fictive";
+    display.textContent = value || "Saisissez NIP";
   }
 
   function addRow(keys) {
@@ -210,7 +210,7 @@ function keyboard(mode) {
 
   const note = document.createElement("small");
   note.textContent =
-    "Valeurs fictives uniquement. Aucun stockage ni transmission.";
+    "Transmission uniquement. Aucun stockage ni transmission.";
 
   screen.appendChild(note);
 }
