@@ -101,7 +101,12 @@ function gallery() {
   const img = document.createElement("img");
   img.src = "page" + current + ".png";
   img.alt = "Illustration " + current;
+img.style.cursor = "pointer";
 
+img.onclick = () => {
+  current = current === 10 ? 1 : current + 1;
+  gallery();
+};
   const counter = document.createElement("p");
   counter.textContent = current + " / 10";
 
